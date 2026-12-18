@@ -1,0 +1,1326 @@
+:root{
+  --sidebar-w: 260px;
+  --sidebar-w-collapsed: 76px;
+  --navy: #0b1f3a;
+  --navy-soft: #12294d;
+  --blue: #00aaff;
+  --blue-dark: #0942be;
+  --bg: #f2f6fb;
+  --card: #ffffff;
+  --text: #1c2733;
+  --muted: #6b7a8d;
+  --border: #e4eaf1;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(15, 35, 65, .06);
+}
+ 
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:'Ubuntu', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+ 
+a{ text-decoration:none; color:inherit; }
+button{ font-family:inherit; }
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+ 
+.sidebar{
+  width: var(--sidebar-w);
+  flex-shrink:0;
+  background: var(--navy);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  position: fixed;
+  left:0;
+  top:0;
+  height:100vh;
+  transition: width .25s ease, left .25s ease, top .25s ease, height .25s ease;
+  z-index: 1000;
+}
+.app.collapsed .sidebar{
+  width: var(--sidebar-w-collapsed);
+}
+ 
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 22px 20px;
+  white-space:nowrap;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand .logo{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  flex-shrink:0;
+  background: white;
+  border-radius: 20px;
+}
+.sidebar-brand .name{
+  font-weight:700;
+  font-size:18px;
+}
+.sidebar-brand .name small{
+  display:block;
+  font-weight:400;
+  font-size:11px;
+  color: rgba(255,255,255,.55);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+ 
+.sidebar-section{
+  padding: 18px 20px 6px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color: rgba(255,255,255,.35);
+  white-space:nowrap;
+}
+ 
+.sidebar-nav{ padding: 4px 12px; display:flex; flex-direction:column; gap:2px; }
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:11px 12px;
+  border-radius:10px;
+  color: rgba(255,255,255,.75);
+  font-size:14.5px;
+  white-space:nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-item i{ font-size:18px; width:20px; text-align:center; flex-shrink:0; }
+.nav-item:hover{ background: var(--blue); color:#fff; }
+.nav-item.active{ background: var(--blue); color:#fff; }
+ 
+.app.collapsed .sidebar-brand .name,
+.app.collapsed .sidebar-section,
+.app.collapsed .nav-item span{
+  display:none;
+}
+.app.collapsed .nav-item{ justify-content:center; }
+.app.collapsed .sidebar-brand{ justify-content:center; padding:22px 0; }
+ 
+.sidebar-footer{
+  margin-top:auto;
+  padding:16px 20px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  white-space:nowrap;
+}
+.sidebar-footer .avatar{
+  width:38px; height:38px; border-radius:50%;
+  background: var(--blue-dark);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:13px; flex-shrink:0;
+}
+.sidebar-footer .who{ font-size:13.5px; line-height:1.3; }
+.sidebar-footer .who small{ display:block; color:rgba(255,255,255,.5); font-size:11.5px; }
+.app.collapsed .sidebar-footer .who{ display:none; }
+.app.collapsed .sidebar-footer{ justify-content:center; }
+ 
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(10,20,35,.45);
+  z-index:900;
+}
+.app.mobile-open .overlay{ display:block; }
+
+.main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  margin-left: var(--sidebar-w);
+  transition: margin-left .25s ease;
+}
+.app.collapsed .main{
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+.container-fluid{
+    flex:1;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background: var(--card);
+  border-bottom:1px solid var(--border);
+  padding: 14px 28px;
+}
+.icon-btn{
+  width:38px; height:38px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--text);
+  font-size:17px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.icon-btn:hover{ background:#f6f9fc; }
+ 
+.search-box{
+  flex:1;
+  max-width:420px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#f6f9fc;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 14px;
+  color:var(--muted);
+}
+.search-box input{
+  border:none; background:transparent; outline:none;
+  font-size:14px; width:100%; color:var(--text);
+}
+ 
+.topbar-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.bell{ position:relative; }
+.bell .dot{
+  position: absolute; top:8px; right:8px;
+  width:7px; height:7px; background:#ff3b5c; border-radius:50%;
+  border:1.5px solid #fff;
+}
+.topbar-avatar{
+  width:38px; height:38px; border-radius:50%;
+  background: var(--blue-dark); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:13px; cursor:pointer; flex-shrink:0;
+}
+ 
+.profile-menu{
+    position:relative;
+}
+
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:48px;
+    right:0;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 12px 28px rgba(15,35,65,.14);
+    min-width:170px;
+    padding:6px;
+    z-index:200;
+}
+.dropdown-menu.show{
+    display:block;
+}
+
+.dropdown-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:14px;
+    color:var(--text);
+}
+.dropdown-item i{ width:16px; font-size:15px; }
+.dropdown-item:hover{
+    background:#f0f7ff;
+    color:var(--blue-dark);
+}
+.dropdown-item.text-danger{ color:#e0483f; }
+.dropdown-item.text-danger:hover{
+    background:#fdeaea;
+    color:#e0483f;
+}
+
+.dropdown-divider{
+    height:1px;
+    background:var(--border);
+    margin:6px 4px;
+}
+
+.content{
+  padding: 26px 28px 40px;
+}
+ 
+.page-head{ margin-bottom:22px; }
+.page-head h1{ margin:0 0 4px; font-size:24px; font-weight:700; }
+.page-head p{ margin:0; color:var(--muted); font-size:14.5px; }
+
+.kontent-body{
+    padding:1.5rem;
+    flex-grow:1;
+}
+.footer{
+    margin-top:auto;
+    width:100%;
+}
+
+
+.card-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.subtitle{
+    color:#666;
+    margin-top:8px;
+    font-size:17px;
+}
+
+.info-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:#fff;
+    min-height:170px;
+    border-radius:18px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.info-card:hover{
+    transform:translateY(-5px);
+}
+
+.info-card i{
+    font-size:50px;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.info-card h3{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.info-card p{
+    color:#666;
+    font-size:17px;
+}
+
+.form-control{
+    border-radius:12px;
+    height:48px;
+}
+
+.btn{
+    border-radius:12px;
+    padding:10px 20px;
+}
+
+.search-form .btn{
+    width: 100px;
+}
+
+table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    border:1px solid #000;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+table th,
+table td{
+    border:1px solid #000 !important;
+    text-align:center;
+    padding:12px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+
+table tbody tr:hover{
+    background:#f3f8ff;
+}
+
+.table-responsive table,
+.table-responsive th,
+.table-responsive td{
+    border:1px solid #000 !important;
+}
+
+.card-chart h5{
+    margin: 0 0 10px;
+    color: aqua;
+    font-size: 16px;
+}
+
+#chart{
+    height: 220px;
+}
+
+.topbar .btn-bell{
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #333;
+}
+
+.topbar .btn-bell .dot{
+    position: relative;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    background: #ff3b3b;
+    border-radius: 50%;
+}
+
+.topbar .avatar{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0942be;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.topbar .dropdown{
+    display: flex;
+    align-items: center;
+}
+
+.topbar .dropdown-menu{
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    min-width: 160px;
+}
+
+.topbar .dropdown-item i{
+    width: 18px;
+}
+
+.topbar .dropdown-item:hover,
+.topbar .dropdown-item:focus{
+    background-color: #9bdeff;
+    color: #0942be;
+    transition: .3s;
+}
+
+.topbar .dropdown-item.text-danger:hover,
+.topbar .dropdown-item.text-danger:focus{
+    background-color: #ffe5e5;
+    color: #dc3545;
+}
+
+.chart-container{
+    display:flex;
+    justify-content: center;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap: wrap;
+    margin-top:20px;
+    
+}
+
+
+.card-chart{
+    width:450px;
+    height:320px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+}
+
+
+.card-pie{
+    width:320px;
+    height:320px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+}
+
+
+#chart-pie{
+    height:220px;
+    margin-top:-20px;
+}
+
+.btn-outline-custom{
+    border:2px solid #0942be;
+    color:white;
+    background:transparent;
+}
+
+.table-responsive{
+    margin-top:25px;
+}
+
+.table td,
+.table th{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.btn-warning,
+.btn-danger{
+    margin:2px;
+    border-radius:10px;
+}
+
+.search-form .form-control{
+    flex:1;
+}
+
+.modal-dialog {
+    max-width: 450px;
+}
+
+.btn-tambah{
+    width: 100px;
+    height: 70px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+}
+
+.btn-tambah span{
+    margin-left:-10px;
+}
+
+.toolbar{
+    gap:25px;
+}
+
+.search-form{
+    width:650px;
+    margin: 0 auto;
+    display:flex;
+    gap:12px;
+}
+
+.btn-search{
+    width:110px;
+}
+
+/* ===== Form Pencarian & Tombol Tambah ===== */
+#formPencarian .input-group-text {
+    border-right: none;
+}
+
+#formPencarian #inputCari {
+    border-left: none;
+}
+
+#formPencarian #inputCari:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+/* ===== Tabel Surat Masuk ===== */
+#tabelSuratMasuk thead th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#tabelSuratMasuk tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#tabelSuratMasuk .btn-edit,
+#tabelSuratMasuk .btn-hapus {
+    padding: 0.25rem 0.5rem;
+}
+
+#tabelKosong {
+    font-style: italic;
+}
+
+@media (max-width: 900px){
+  .stat-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+ 
+@media (max-width: 768px){
+  .sidebar{
+    position:fixed;
+    left:0; top:0;
+    width: var(--sidebar-w);
+    transform: translateX(-100%);
+    transition: transform .28s ease;
+  }
+  .app.mobile-open .sidebar{ transform: translateX(0); }
+  .app.collapsed .sidebar{ width: var(--sidebar-w); }
+  .app.collapsed .sidebar-brand .name,
+  .app.collapsed .sidebar-section,
+  .app.collapsed .nav-item span,
+  .app.collapsed .sidebar-footer .who{ display:block; }
+  .app.collapsed .nav-item{ justify-content:flex-start; }
+
+  .main,
+  .app.collapsed .main,
+  .app.sidebar-inset .main,
+  .app.sidebar-floating .main,
+  .app.collapsed.sidebar-inset .main,
+  .app.collapsed.sidebar-floating .main{ margin-left:0 !important; }
+
+  .app.sidebar-inset .sidebar,
+  .app.sidebar-floating .sidebar{ left:0; top:0; height:100%; border-radius:0; border:none; box-shadow:none; }
+ 
+  .topbar{ padding:12px 16px; }
+  .content{ padding:18px 16px 32px; }
+  .search-box{ display:none; }
+
+  /* Tabel jangan terlalu sempit di HP: kurangi padding kartu & sel */
+  .card-body{
+    padding: 0.85rem !important;
+  }
+  table th,
+  table td{
+    padding: 8px !important;
+    font-size: 13.5px;
+  }
+  .tabel-kategori thead th,
+  #tabelSuratMasuk thead th{
+    padding: 0.4rem 0.5rem !important;
+    font-size: 0.82rem;
+  }
+  .tabel-kategori tbody td,
+  #tabelSuratMasuk tbody td{
+    padding: 0.5rem 0.6rem !important;
+    font-size: 0.85rem;
+  }
+  .akun-cell .akun-foto,
+  .akun-cell .akun-inisial{
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Tabel bisa digeser ke samping di HP.
+     [DIHAPUS] .table-responsive::after (bayangan penanda geser) karena ikut
+     bergeser bersama isi tabel dan muncul sebagai garis di tengah tabel. */
+  .table-responsive{
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===== Tabel Kategori (halaman category.php) ===== */
+.tabel-kategori {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    width: 100% !important;
+    margin-top: 0.5rem;
+}
+.tabel-kategori thead th {
+    background-color: #f8f9fb;
+    border-bottom: 2px solid #e5e7eb !important;
+    border-top: none !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    padding: 0.5rem 0.7rem;
+    white-space: nowrap;
+}
+.tabel-kategori tbody td {
+    border-top: none !important;
+    border-bottom: 1px solid #eef0f3 !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 0.35rem 0.7rem;
+    vertical-align: middle;
+}
+.tabel-kategori tbody tr:hover {
+    background-color: #f9fafb;
+}
+.tabel-kategori td.dt-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #6b7280;
+}
+
+/* ===== DataTables (dipakai di tabel kategori & tabel lain yang pakai DataTables) ===== */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_info {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+.dataTables_wrapper .dataTables_length select {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+}
+.dataTables_wrapper .dataTables_paginate {
+    margin-top: 1rem;
+}
+.dataTables_wrapper .dataTables_paginate .page-link {
+    border-radius: 0.375rem !important;
+    margin: 0 2px;
+    color: #374151;
+}
+.dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* ===== Sel akun (foto profil + nama pengirim surat) ===== */
+.akun-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.akun-cell .akun-foto {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.akun-cell .akun-inisial {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #0d6efd;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+.akun-cell .akun-nama {
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+}
+
+/* ===== FORCE FIX: teks panjang tanpa spasi bikin halaman melebar horizontal (pengumuman.php) ===== */
+.card-body{
+    min-width: 0;
+    max-width: 100%;
+}
+.pengumuman-text{
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+.pengumuman-text p{
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+    margin: 0;
+}
+body{
+    overflow-x: hidden;
+}
+
+/* ===== FORCE FIX: jarak tabel kategori ke sidebar/topbar (category.php) ===== */
+.kategori-wrap{
+    padding: 24px 32px;
+    overflow-x: auto;
+}
+.main > footer {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ===== FORCE FIX: tabel dengan banyak kolom (Surat Masuk/Keluar) jangan dipepet =====
+   .tabel-kategori punya width:100% !important, itu bagus buat tabel kolom sedikit
+   (category.php: 6 kolom), tapi bikin kolom kepepet kalau kolomnya banyak
+   (surat masuk/keluar: 7-8 kolom termasuk File & Aksi). Pakai class KHUSUS
+   (.tabel-lebar), BUKAN #myTable - soalnya id itu ternyata dipakai bareng di
+   category.php, surat masuk.php, DAN surat keluar.php, jadi kalau ditarget
+   lewat id, category.php ikut kena padahal kolomnya cuma 6 dan sudah pas. */
+.tabel-lebar{
+    min-width: 1000px;
+}
+
+/* ===== Notifikasi: badge lonceng ===== */
+.badge-notif {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    border-radius: 999px;
+    text-align: center;
+    padding: 0 4px;
+}
+
+/* ===== Notifikasi: halaman daftar notifikasi ===== */
+.notif-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.notif-item {
+    display: block;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #1e293b;
+    transition: all .15s ease;
+}
+
+.notif-item:hover {
+    border-color: #2563eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.notif-item.belum-dibaca {
+    background: #eef4ff;
+    border-color: #93c5fd;
+}
+
+.notif-judul {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notif-item.belum-dibaca .notif-judul::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #2563eb;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.notif-pesan {
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.notif-waktu {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.notif-kosong {
+    text-align: center;
+    color: #94a3b8;
+    padding: 60px 0;
+}
+
+/* ===== Settings menu (theme/sidebar/layout) ===== */
+.settings-menu{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-panel{
+    top: 48px;
+    right: -70px;
+    width: 300px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.settings-section{ margin-bottom: 18px; }
+.settings-section:last-child{ margin-bottom: 0; }
+
+.settings-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.reset-btn{
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+}
+.reset-btn:hover{ color: var(--blue-dark); }
+
+.option-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.opt-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--text);
+    position: relative;
+}
+.opt-card:hover{ border-color: var(--blue); }
+.opt-card.active{ border-color: var(--blue-dark); }
+.opt-card.active::after{
+    content: "\F26E";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    top: -7px; right: -7px;
+    background: #fff;
+    color: var(--blue-dark);
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ---- mini mockup preview ---- */
+.mini-mock{
+    display: flex;
+    width: 100%;
+    height: 46px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #eef2f7;
+}
+.mini-side{ width: 26%; background: var(--navy); flex-shrink: 0; }
+.mini-side.thin{ width: 14%; }
+.mini-body{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+    background: #fff;
+}
+.mini-body.wide{ padding: 6px 10px; }
+.mini-line{ height: 4px; border-radius: 2px; background: #cbd5e1; width: 60%; }
+.mini-line.short{ width: 35%; }
+.mini-row{ display: flex; gap: 5px; margin-top: 2px; }
+.mini-bars{
+    flex: 1.4; height: 16px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, #93c5fd 0 4px, transparent 4px 7px);
+}
+.mini-donut{
+    width: 16px; height: 16px; border-radius: 50%;
+    background: conic-gradient(#2563eb 0 120deg, #93c5fd 120deg 220deg, #dbeafe 220deg 360deg);
+}
+
+/* theme variants */
+.mock-theme-system{ background: linear-gradient(90deg, #fff 50%, #0b1f3a 50%); }
+.mock-theme-system .mini-side{ background: linear-gradient(180deg, #cbd5e1 50%, #0b1f3a 50%); width: 22%; }
+.mock-theme-light .mini-side{ background: #cbd5e1; }
+.mock-theme-dark{ background: #0b1f3a; }
+.mock-theme-dark .mini-side{ background: #12294d; }
+.mock-theme-dark .mini-body{ background: #0b1f3a; }
+.mock-theme-dark .mini-line{ background: #3b4a63; }
+
+/* sidebar variants */
+.mock-sidebar-inset{ background: #dbe4ee; padding: 4px; gap: 4px; }
+.mock-sidebar-inset .mini-side{ border-radius: 6px; height: 38px; align-self: center; }
+.mock-sidebar-inset .mini-body{ border-radius: 6px; height: 38px; align-self: center; }
+.mock-sidebar-floating .mini-side{ border-radius: 8px; height: 32px; align-self: center; margin-left: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.mock-sidebar-sidebar .mini-side{ height: 100%; border-radius: 0; }
+
+/* layout variants */
+.mock-layout-compact .mini-body{ padding: 6px 14px; }
+.mock-layout-full .mini-body{ padding: 4px 4px; }
+.mock-layout-full{ padding: 0; }
+
+/* ===== Dark mode ===== */
+html[data-theme="dark"]{
+    --bg: #0b1120;
+    --card: #131b2c;
+    --text: #ffffff;
+    --muted: #ffffff;
+    --border: #263148;
+}
+html[data-theme="dark"] body{ background: var(--bg); color: var(--text); }
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .info-card,
+html[data-theme="dark"] .card-chart,
+html[data-theme="dark"] .card-pie,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .opt-card,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .bg-white{
+    background: var(--card) !important;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Semua teks jadi putih di dark mode, KECUALI judul/header tabel
+   (table th & .tabel-kategori/#tabelSuratMasuk thead th) yang sengaja
+   tidak disentuh supaya tetap seperti tampilan aslinya. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] p,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] span,
+html[data-theme="dark"] label,
+html[data-theme="dark"] li,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .info-card p,
+html[data-theme="dark"] .info-card h3,
+html[data-theme="dark"] .akun-cell .akun-nama,
+html[data-theme="dark"] .notif-item,
+html[data-theme="dark"] .notif-pesan,
+html[data-theme="dark"] .notif-waktu,
+html[data-theme="dark"] .notif-judul,
+html[data-theme="dark"] .page-head p,
+html[data-theme="dark"] .who small,
+html[data-theme="dark"] .dropdown-item,
+html[data-theme="dark"] .settings-title,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_length,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_info,
+html[data-theme="dark"] table td,
+html[data-theme="dark"] .card-chart h3,
+html[data-theme="dark"] .card-pie h5{
+    color: #ffffff !important;
+}
+
+/* Judul tabel dikecualikan: tetap pakai warna aslinya walau tema gelap */
+html[data-theme="dark"] table th{
+    color: #ffffff !important;
+    background: #2563eb !important;
+}
+html[data-theme="dark"] .tabel-kategori thead th{
+    color: #374151 !important;
+    background-color: #f8f9fb !important;
+}
+
+/* ===== Dark mode: hover baris tabel + teks badge status =====
+   1) Hover baris tabel sebelumnya pakai warna terang (#f3f8ff / #f9fafb / #f8f9fa)
+      sehingga di dark mode barisnya jadi putih dan teks putihnya tak terbaca.
+      Di dark mode diganti jadi biru gelap.
+   2) Badge status (diproses/ditolak/disetujui) punya background warna pucat,
+      tapi teksnya ikut dipaksa putih oleh aturan "span" di atas. Di dark mode
+      teks badge dibuat gelap supaya kontras dengan background badge-nya. */
+html[data-theme="dark"] table tbody tr:hover,
+html[data-theme="dark"] table tbody tr:hover > td,
+html[data-theme="dark"] .tabel-kategori tbody tr:hover,
+html[data-theme="dark"] .tabel-kategori tbody tr:hover > td,
+html[data-theme="dark"] #tabelSuratMasuk tbody tr:hover,
+html[data-theme="dark"] #tabelSuratMasuk tbody tr:hover > td{
+    background-color: #1b2a4a !important;
+}
+
+html[data-theme="dark"] table td span.badge,
+html[data-theme="dark"] table td .badge,
+html[data-theme="dark"] table td [class*="badge"],
+html[data-theme="dark"] table td [class*="status"]{
+    color: #0f172a !important;
+    font-weight: 600;
+}
+
+/* ===== Dark mode: ikon/tombol print di kolom Aksi =====
+   Tombol print warnanya gelap (outline-dark), jadi nyatu sama background
+   dark mode dan ikonnya nggak kelihatan. Di dark mode ikon + garis tepinya
+   dibuat putih. */
+html[data-theme="dark"] table td [class*="print"]{
+    color: #ffffff !important;
+}
+html[data-theme="dark"] table td .btn[class*="print"]{
+    border-color: rgba(255,255,255,.75) !important;
+}
+html[data-theme="dark"] table td .btn[class*="print"]:hover{
+    background-color: rgba(255,255,255,.15) !important;
+}
+
+/* dipisah supaya kalau browser lama nggak dukung :has(), aturan di atas tetap jalan */
+html[data-theme="dark"] table td .btn:has([class*="print"]){
+    color: #ffffff !important;
+    border-color: rgba(255,255,255,.75) !important;
+}
+html[data-theme="dark"] table td .btn:has([class*="print"]):hover{
+    background-color: rgba(255,255,255,.15) !important;
+}
+
+/* ===== Dark mode: panah/nomor pagination tabel (« ‹ 1 › ») =====
+   Panah pagination warnanya abu/gelap (apalagi yang disabled), jadi nyatu
+   sama background dark mode. Di dark mode dibuat putih. Yang disabled
+   dibuat agak transparan supaya masih kelihatan bedanya sama yang aktif.
+   Selector-nya nutup DataTables versi baru (.dt-paging), versi lama
+   (.dataTables_paginate), dan Bootstrap (.page-link). */
+html[data-theme="dark"] .page-link,
+html[data-theme="dark"] .dt-container .dt-paging .dt-paging-button,
+html[data-theme="dark"] .dt-container .dt-paging button,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .page-link{
+    color: #ffffff !important;
+}
+html[data-theme="dark"] .page-item.disabled .page-link,
+html[data-theme="dark"] .dt-container .dt-paging .dt-paging-button.disabled,
+html[data-theme="dark"] .dt-container .dt-paging .dt-paging-button.disabled button,
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled{
+    color: #ffffff !important;
+    opacity: .55;
+}
+html[data-theme="dark"] .page-link:hover{
+    background-color: rgba(255,255,255,.12);
+}
+
+/* ===== Dark mode: kartu notifikasi (notifikasi.php) =====
+   Sebelumnya .notif-item tetap background putih (#fff) di dark mode, sementara
+   teksnya dipaksa putih oleh aturan dark mode di atas -> putih di atas putih,
+   jadi kartunya kelihatan kosong. Sekarang background-nya ikut tema gelap. */
+html[data-theme="dark"] .notif-item{
+    background: var(--card) !important;
+    border-color: var(--border);
+}
+html[data-theme="dark"] .notif-item:hover{
+    background: #1b2a4a !important;
+    border-color: #2563eb;
+    box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .notif-item.belum-dibaca{
+    background: #16264a !important;
+    border-color: #2563eb;
+}
+/* hover kartu yang belum dibaca: dibuat sedikit lebih terang dari kondisi biasa */
+html[data-theme="dark"] .notif-item.belum-dibaca:hover{
+    background: #1e3a70 !important;
+    border-color: #3b82f6;
+}
+
+/* ===== Notifikasi: pilih & hapus (notifikasi.php) ===== */
+.notif-toolbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.notif-pilih-semua{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
+.notif-toolbar-aksi{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.notif-row{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.notif-row .notif-item{
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+.notif-cek,
+.notif-pilih-semua .form-check-input{
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* ===== Notifikasi: mode pilih (kotak centang cuma muncul setelah "Hapus terpilih" ditekan) ===== */
+.notif-toolbar-aksi{ margin-left: auto; }
+
+#formHapus .notif-mode-pilih-only{ display: none !important; }
+#formHapus.mode-pilih .notif-mode-pilih-only{ display: inline-flex !important; align-items: center; gap: 6px; }
+#formHapus.mode-pilih .notif-mode-normal-only{ display: none !important; }
+
+#formHapus .notif-cek{ display: none; }
+#formHapus.mode-pilih .notif-cek{ display: block; }
+
+/* di mode pilih, kartu bisa diklik buat centang, jadi kasih tanda kursor */
+#formHapus.mode-pilih .notif-item{ cursor: pointer; }
+
+/* ===== Dark mode: isi pengumuman & teks .text-muted (pengumuman.php) =====
+   Isi pengumuman ditulis di <div class="pengumuman-preview text-muted small">.
+   Aturan dark mode di atas cuma memutihkan p/span/label/dll, TIDAK termasuk div,
+   dan class .text-muted bawaan Bootstrap (abu-abu, !important) tetap berlaku ->
+   teksnya abu-abu. Di dark mode dibuat putih, sama seperti teks lainnya. */
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .pengumuman-preview,
+html[data-theme="dark"] .pengumuman-judul,
+html[data-theme="dark"] .isi-cell,
+html[data-theme="dark"] .judul-cell{
+    color: #ffffff !important;
+}
+
+/* ===== Sidebar style: Inset ===== */
+.app.sidebar-inset .sidebar{
+    left: 20px;
+    top: 20px;
+    height: calc(100vh - 40px);
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,.12);
+}
+.app.collapsed.sidebar-inset .sidebar{ width: var(--sidebar-w-collapsed); }
+.app.sidebar-inset .main{ border-radius: 20px; overflow: hidden; margin-left: calc(var(--sidebar-w) + 40px); }
+.app.collapsed.sidebar-inset .main{ margin-left: calc(var(--sidebar-w-collapsed) + 40px); }
+
+/* ===== Sidebar style: Floating ===== */
+.app.sidebar-floating .sidebar{
+    left: 20px;
+    top: 20px;
+    height: calc(100vh - 40px);
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,.12);
+    box-shadow: var(--shadow);
+}
+.app.sidebar-floating .main{ margin-left: calc(var(--sidebar-w) + 34px); }
+.app.collapsed.sidebar-floating .main{ margin-left: calc(var(--sidebar-w-collapsed) + 34px); }
+
+/* ===== Layout: Compact ===== */
+.app.layout-compact .container-fluid.px-5{ max-width: 1100px; margin: 0 auto; padding-left: 2rem !important; padding-right: 2rem !important; }
+
+/* ===== Layout: Full ===== */
+.app.layout-full .container-fluid.px-5{ padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+
+
+/* ==========================================================
+   [BARU] FIX: popup (modal) di dark mode
+   Sebelumnya teks dipaksa putih tapi latar popup tetap putih.
+   ========================================================== */
+html[data-theme="dark"] .modal-content {
+    background: var(--card) !important;
+    color: #ffffff;
+    border-color: var(--border);
+}
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer {
+    border-color: var(--border);
+}
+html[data-theme="dark"] .modal-title,
+html[data-theme="dark"] .modal-body,
+html[data-theme="dark"] .modal-body p,
+html[data-theme="dark"] .modal-body label,
+html[data-theme="dark"] .modal-body .form-text {
+    color: #ffffff !important;
+}
+/* tombol silang (X) jadi putih supaya kelihatan di latar gelap */
+html[data-theme="dark"] .modal-content .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+/* isian form di dalam popup (Tambah/Edit Surat) ikut gelap */
+html[data-theme="dark"] .modal-content .form-control,
+html[data-theme="dark"] .modal-content .form-select {
+    background-color: #0b1120;
+    color: #ffffff;
+    border-color: var(--border);
+}
+
+/* ==========================================================
+   FIX: sidebar panjang bisa di-scroll, profil tetap kelihatan di dasar
+   ========================================================== */
+.sidebar-brand {
+    flex-shrink: 0;
+}
+.sidebar {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.25) transparent;
+}
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.25);
+    border-radius: 6px;
+}
+/* jarak menu dirapatkan sedikit supaya lebih banyak yang muat */
+.nav-item {
+    padding: 9px 12px;
+}
+.sidebar-section {
+    padding-top: 14px;
+}
+/* profil di bawah selalu menempel di dasar sidebar (nggak ikut kepotong) */
+.sidebar-footer {
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--navy);
+}
+
+/* ==========================================================
+   Dark mode: dropdown "Ganti Foto / Atur Posisi" & badge role (profile.php)
+   Teks span sudah dipaksa putih di dark mode, jadi latar putih/terang
+   di dua elemen ini bikin tulisannya nggak kebaca.
+   ========================================================== */
+html[data-theme="dark"] .banner-dropdown {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+}
+html[data-theme="dark"] .banner-dropdown-item {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+html[data-theme="dark"] .banner-dropdown-item:hover {
+    background: rgba(0, 170, 255, .18) !important;
+}
+html[data-theme="dark"] .badge-role {
+    background: rgba(37, 99, 235, .28) !important;
+    color: #8ec5ff !important;
+}

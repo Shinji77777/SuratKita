@@ -1,0 +1,28 @@
+.form-surat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    max-width: 900px;
+}
+
+.isi-surat-textarea {
+    min-height: 320px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-surat-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 600px) {
+    .form-surat-card {
+        padding: 20px;
+    }
+}

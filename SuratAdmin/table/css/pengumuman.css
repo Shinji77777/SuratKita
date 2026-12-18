@@ -1,0 +1,41 @@
+.judul-cell {
+    max-width: 150px;
+}
+
+.isi-cell {
+    max-width: 220px;
+}
+
+.gambar-cell {
+    text-align: center;
+}
+
+.pengumuman-judul {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.pengumuman-preview {
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.aksi-cell {
+    white-space: nowrap;
+}
+
+.aksi-cell form {
+    display: inline-block;
+}
+
+/* Footer hanya selebar area .main */
+.main > footer {
+    width: 100%;
+    margin-top: auto;
+}

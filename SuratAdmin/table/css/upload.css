@@ -1,0 +1,158 @@
+/* ======================================================
+   UPLOAD BERKAS
+====================================================== */
+.upload-wrapper {
+    margin-top: 10px;
+}
+/* Judul */
+.upload-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 8px;
+}
+/* Keterangan */
+.upload-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+/* ======================================================
+   TOMBOL TAMBAHKAN FILE
+====================================================== */
+.btn-upload-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    background: #fff;
+    color: #2879c7;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-upload-file:hover {
+    background: #f5f9ff;
+    border-color: #2879c7;
+}
+.btn-upload-file i {
+    font-size: 21px;
+}
+/* ======================================================
+   FILE YANG DIPILIH
+====================================================== */
+.file-info {
+    margin-top: 15px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #fafafa;
+}
+.file-info-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+/* Icon PDF */
+.file-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #fdecec;
+    color: #d93025;
+}
+.file-icon i {
+    font-size: 22px;
+}
+/* Informasi file */
+.file-detail {
+    flex: 1;
+    min-width: 0;
+}
+.file-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+.file-size {
+    margin-top: 3px;
+    font-size: 13px;
+    color: #777;
+}
+/* ======================================================
+   TOMBOL HAPUS FILE
+====================================================== */
+.btn-hapus-file {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #dc3545;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-hapus-file:hover {
+    background: #ffe5e5;
+}
+.btn-hapus-file i {
+    font-size: 17px;
+}
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+/* ======================================================
+   KOLOM FILE DI TABEL
+====================================================== */
+
+.file-cell-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #2879c7;
+    max-width: 180px;
+}
+
+.file-cell-link:hover {
+    text-decoration: underline;
+}
+
+.file-cell-icon {
+    font-size: 20px;
+    color: #d93025;
+}
+
+.file-cell-name {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 576px) {
+    .btn-upload-file {
+        width: 100%;
+        justify-content: center;
+    }
+    .file-info {
+        padding: 11px;
+    }
+    .file-name {
+        font-size: 13px;
+    }
+}
