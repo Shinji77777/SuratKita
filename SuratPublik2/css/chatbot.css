@@ -1,0 +1,329 @@
+/* =====================================================
+   Widget bantuan Surat Kita
+   Semua class diawali "sk-" supaya tidak bentrok
+   dengan Bootstrap / custom.css situs.
+   ===================================================== */
+:root {
+  --sk-biru: #155eef;
+  --sk-biru-tua: #123b94;
+  --sk-teks: #1d2939;
+  --sk-abu: #667085;
+  --sk-garis: #e4e7ec;
+  --sk-latar: #f5f6f8;
+  --sk-fab: 64px;
+  --sk-jarak: 2rem;
+}
+
+/* ===== Tombol bulat di pojok kanan bawah ===== */
+.sk-fab {
+  position: fixed;
+  right: var(--sk-jarak);
+  bottom: var(--sk-jarak);
+  width: var(--sk-fab);
+  height: var(--sk-fab);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 1035;
+  transition: transform 0.15s ease;
+}
+
+.sk-fab:hover {
+  transform: scale(1.08);
+}
+
+.sk-fab:focus-visible {
+  outline: 3px solid var(--sk-biru);
+  outline-offset: 3px;
+}
+
+.sk-fab-dot {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5484d;
+}
+
+.sk-ikon-tutup {
+  display: none;
+}
+
+.sk-fab.sk-open .sk-ikon-bantuan,
+.sk-fab.sk-open .sk-fab-dot {
+  display: none;
+}
+
+.sk-fab.sk-open .sk-ikon-tutup {
+  display: block;
+}
+
+/* Tombol "back to top" bawaan template dipindah ke atas tombol bantuan,
+   dan disembunyikan saat jendela chat terbuka */
+.back-to-top {
+  right: calc(var(--sk-jarak) + 8px);
+  bottom: calc(var(--sk-jarak) + var(--sk-fab) + 12px);
+}
+
+.sk-chat-open .back-to-top,
+.sk-chat-open .sk-fab {
+  display: none;
+}
+
+/* ===== Jendela chat ===== */
+.sk-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid var(--sk-garis);
+  box-shadow: -8px 0 32px rgba(16, 24, 40, 0.15);
+  overflow: hidden;
+  z-index: 1040;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--sk-teks);
+  animation: skMasuk 0.2s ease-out;
+}
+
+.sk-panel[hidden] {
+  display: none;
+}
+
+@keyframes skMasuk {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ----- Kepala ----- */
+.sk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--sk-biru-tua);
+  color: #fff;
+}
+
+.sk-logo {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.sk-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sk-head-text strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sk-head-text span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.sk-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sk-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ----- Isi chat ----- */
+.sk-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--sk-latar);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+.sk-msg {
+  max-width: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sk-msg p {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.sk-msg time {
+  font-size: 11px;
+  color: var(--sk-abu);
+}
+
+.sk-bot {
+  align-self: flex-start;
+}
+
+.sk-bot p {
+  background: #fff;
+  border: 1px solid var(--sk-garis);
+}
+
+.sk-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.sk-user p {
+  background: var(--sk-biru);
+  color: #fff;
+}
+
+/* ----- Daftar soal ----- */
+.sk-label {
+  margin: 4px 0 -4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sk-abu);
+}
+
+.sk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-soal {
+  position: relative;
+  width: 100%;
+  padding: 9px 28px 9px 12px;
+  border: 1px solid var(--sk-garis);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sk-teks);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sk-soal::after {
+  content: "\203A";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 18px;
+  color: var(--sk-abu);
+}
+
+.sk-soal:hover {
+  border-color: var(--sk-biru);
+  background: #f0f5ff;
+}
+
+.sk-soal:focus-visible {
+  outline: 2px solid var(--sk-biru);
+  outline-offset: 1px;
+}
+
+#skLog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ----- Kolom input ----- */
+.sk-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--sk-garis);
+  background: #fff;
+}
+
+.sk-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--sk-teks);
+}
+
+.sk-form input:focus {
+  outline: none;
+  border-color: var(--sk-biru);
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.15);
+}
+
+.sk-form button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sk-biru);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sk-form button:hover {
+  background: var(--sk-biru-tua);
+}
+
+/* ===== HP: jendela memenuhi layar ===== */
+@media (max-width: 576px) {
+  .sk-panel {
+    width: 100vw;
+    border-left: 0;
+    z-index: 1050;
+  }
+
+  .sk-form input {
+    font-size: 16px; /* cegah zoom otomatis di iPhone */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-panel { animation: none; }
+  .sk-fab { transition: none; }
+}

@@ -1,0 +1,270 @@
+/* =========================
+   TENTANG
+========================= */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+
+/* TENTANG BOX */
+
+.tentang-box {
+    max-width: 950px;
+
+    margin: auto;
+
+    margin-top: 50px;
+
+    padding: 35px;
+
+    background-color:white;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    gap: 25px;
+
+    align-items: flex-start;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+.tentang-icon {
+    width: 65px;
+
+    height: 65px;
+
+    flex-shrink: 0;
+
+    background-color: #eaf3ff;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
+}
+
+
+.tentang-box h2 {
+    margin-bottom: 15px;
+}
+
+
+.tentang-box p {
+    color: #666;
+
+    line-height: 1.7;
+
+    margin-bottom: 10px;
+}
+
+
+/* TUJUAN */
+
+/* =========================
+   TUJUAN / FUNGSI
+========================= */
+
+.tujuan {
+    width: 100vw;
+
+    margin-left: calc(50% - 50vw);
+    margin-top: 50px;
+
+    padding: 50px 8%;
+
+    background: linear-gradient(135deg, #0B1437 0%, #1A2456 100%);
+
+    text-align: center;
+
+    color: white;
+}
+
+
+.tujuan h2 {
+    margin-bottom: 30px;
+    color:white;
+    font-size: 30px;
+}
+
+
+/* CONTAINER CARD */
+
+.tujuan-container {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+
+/* CARD */
+
+.tujuan-card {
+    background-color: white;
+
+    padding: 30px 20px;
+
+    border-radius: 12px;
+
+    flex: 1;
+
+    min-height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+
+    color: #333;
+}
+
+
+/* HOVER */
+
+.tujuan-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* ICON */
+
+.tujuan-icon {
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+
+/* JUDUL CARD */
+
+.tujuan-card h3 {
+    margin-bottom: 10px;
+
+    font-size: 22px;
+}
+
+
+/* TEXT */
+
+.tujuan-card p {
+    color: #666;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .tujuan-container {
+        flex-direction: column;
+    }
+
+    .tujuan-card {
+        width: 100%;
+    }
+
+}
+
+
+/* FITUR */
+
+.fitur {
+    max-width: 950px;
+
+    margin: 50px auto 60px;
+
+    background-color: #172033;
+
+    color: white;
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+
+.fitur h2 {
+    margin-bottom: 25px;
+    color:white;
+}
+
+
+.fitur-list {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+}
+
+
+.fitur-list p {
+    color: #d5d9e0;
+
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .tentang-page {
+        padding: 50px 15px;
+    }
+
+
+    .tentang-title h1 {
+        font-size: 30px;
+    }
+
+
+    .tentang-box {
+        flex-direction: column;
+    }
+
+
+    .tujuan-container {
+        flex-direction: column;
+    }
+
+
+    .fitur-list {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+}
