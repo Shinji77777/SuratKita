@@ -29,7 +29,6 @@ SuratKita adalah aplikasi web untuk mengelola surat menyurat antarinstansi, yait
 5. Sesuaikan pengaturan koneksi database di file `[nama file koneksi]` (username dan password database).
 6. Cukup perlu ke halaman publik saja jika ingin login:
    - Halaman publik: `localhost/SuratPublik2/`
-7.jika ingin mengakses bagian admin, anda perlu ubah role anda di bagian database, tepatnya di myphpadmin
 ## Akun Contoh
 - pengguna wajib membuat akun sendiri, karena kami memakai sistem email untuk menerima Verifikasi 2 langkah.
 
